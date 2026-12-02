@@ -1,4 +1,5 @@
 load("@rules_python//python:defs.bzl", "py_library", "py_test")
+load("//third_party/bazel_rules/rules_python/python:py_library.bzl", "py_library")
 
 package(
     default_applicable_licenses = ["//:package_license"],
@@ -22,6 +23,7 @@ licenses(["notice"])
 py_library(
     name = "aggregators",
     srcs = ["__init__.py"],
+    type_checking = True,
     visibility = ["//tensorflow_federated:__pkg__"],
     deps = [
         ":concat",
@@ -43,6 +45,7 @@ py_library(
 py_library(
     name = "aggregator_test_utils",
     srcs = ["aggregator_test_utils.py"],
+    type_checking = True,
     deps = [
         ":factory",
         "//tensorflow_federated/python/common_libs:py_typecheck",
@@ -74,6 +77,7 @@ py_test(
 py_library(
     name = "concat",
     srcs = ["concat.py"],
+    type_checking = True,
     deps = [
         ":factory",
         "//tensorflow_federated/python/common_libs:structure",
@@ -106,6 +110,7 @@ py_test(
 py_library(
     name = "deterministic_discretization",
     srcs = ["deterministic_discretization.py"],
+    type_checking = True,
     deps = [
         ":factory",
         "//tensorflow_federated/python/common_libs:py_typecheck",
@@ -141,6 +146,7 @@ py_test(
 py_library(
     name = "differential_privacy",
     srcs = ["differential_privacy.py"],
+    type_checking = True,
     deps = [
         ":factory",
         ":sum_factory",
@@ -184,6 +190,7 @@ py_test(
 py_library(
     name = "discretization",
     srcs = ["discretization.py"],
+    type_checking = True,
     deps = [
         ":factory",
         "//tensorflow_federated/python/core/environments/tensorflow_backend:type_conversions",
@@ -215,6 +222,7 @@ py_test(
 py_library(
     name = "factory",
     srcs = ["factory.py"],
+    type_checking = True,
     deps = [
         "//tensorflow_federated/python/core/templates:aggregation_process",
         "@federated_language//federated_language",
@@ -224,6 +232,7 @@ py_library(
 py_library(
     name = "factory_utils",
     srcs = ["factory_utils.py"],
+    type_checking = True,
     deps = [
         ":factory",
         "//tensorflow_federated/python/common_libs:py_typecheck",
@@ -250,6 +259,7 @@ py_test(
 py_library(
     name = "hadamard",
     srcs = ["hadamard.py"],
+    type_checking = True,
     deps = ["@pypi//tensorflow"],
 )
 
@@ -267,6 +277,7 @@ py_test(
 py_library(
     name = "mean",
     srcs = ["mean.py"],
+    type_checking = True,
     deps = [
         ":factory",
         ":sum_factory",
@@ -301,6 +312,7 @@ py_test(
 py_library(
     name = "measurements",
     srcs = ["measurements.py"],
+    type_checking = True,
     deps = [
         ":factory",
         "//tensorflow_federated/python/common_libs:py_typecheck",
@@ -329,6 +341,7 @@ py_test(
 py_library(
     name = "modular_clipping",
     srcs = ["modular_clipping.py"],
+    type_checking = True,
     deps = [
         ":factory",
         ":sum_factory",
@@ -360,6 +373,7 @@ py_test(
 py_library(
     name = "primitives",
     srcs = ["primitives.py"],
+    type_checking = True,
     deps = [
         "//tensorflow_federated/python/common_libs:py_typecheck",
         "//tensorflow_federated/python/common_libs:structure",
@@ -388,6 +402,7 @@ py_test(
 py_library(
     name = "quantile_estimation",
     srcs = ["quantile_estimation.py"],
+    type_checking = True,
     deps = [
         ":factory",
         ":secure",
@@ -420,6 +435,7 @@ py_test(
 py_library(
     name = "robust",
     srcs = ["robust.py"],
+    type_checking = True,
     deps = [
         ":factory",
         ":sum_factory",
@@ -457,6 +473,7 @@ py_test(
 py_library(
     name = "rotation",
     srcs = ["rotation.py"],
+    type_checking = True,
     deps = [
         ":factory",
         ":hadamard",
@@ -493,6 +510,7 @@ py_test(
 py_library(
     name = "sampling",
     srcs = ["sampling.py"],
+    type_checking = True,
     deps = [
         ":factory",
         "//tensorflow_federated/python/common_libs:py_typecheck",
@@ -522,6 +540,7 @@ py_test(
 py_library(
     name = "secure",
     srcs = ["secure.py"],
+    type_checking = True,
     deps = [
         ":factory",
         ":primitives",
@@ -560,6 +579,7 @@ py_test(
 py_library(
     name = "stochastic_discretization",
     srcs = ["stochastic_discretization.py"],
+    type_checking = True,
     deps = [
         ":factory",
         "//tensorflow_federated/python/common_libs:py_typecheck",
@@ -595,6 +615,7 @@ py_test(
 py_library(
     name = "sum_factory",
     srcs = ["sum_factory.py"],
+    type_checking = True,
     deps = [
         ":factory",
         "//tensorflow_federated/python/common_libs:py_typecheck",

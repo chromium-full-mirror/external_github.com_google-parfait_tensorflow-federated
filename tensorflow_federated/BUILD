@@ -1,4 +1,5 @@
 load("@rules_python//python:defs.bzl", "py_library")
+load("//third_party/bazel_rules/rules_python/python:py_library.bzl", "py_library")
 
 package(
     default_applicable_licenses = ["//:package_license"],
@@ -15,6 +16,8 @@ exports_files(
 py_library(
     name = "tensorflow_federated",
     srcs = ["__init__.py"],
+    strict_deps = True,
+    type_checking = True,
     visibility = ["//visibility:public"],
     deps = [
         ":version",
@@ -34,4 +37,5 @@ py_library(
 py_library(
     name = "version",
     srcs = ["version.py"],
+    type_checking = True,
 )
