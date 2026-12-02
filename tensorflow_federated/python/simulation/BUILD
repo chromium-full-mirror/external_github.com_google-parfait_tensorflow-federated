@@ -1,4 +1,5 @@
 load("@rules_python//python:defs.bzl", "py_library", "py_test")
+load("//third_party/bazel_rules/rules_python/python:py_library.bzl", "py_library")
 
 package(
     default_applicable_licenses = ["//:package_license"],
@@ -23,6 +24,7 @@ licenses(["notice"])
 py_library(
     name = "simulation",
     srcs = ["__init__.py"],
+    type_checking = True,
     visibility = ["//tensorflow_federated:__pkg__"],
     deps = [
         ":iterative_process_compositions",
@@ -37,6 +39,7 @@ py_library(
 py_library(
     name = "iterative_process_compositions",
     srcs = ["iterative_process_compositions.py"],
+    type_checking = True,
     deps = [
         "//tensorflow_federated/python/common_libs:py_typecheck",
         "//tensorflow_federated/python/core/templates:iterative_process",
@@ -64,6 +67,7 @@ py_test(
 py_library(
     name = "sampling_utils",
     srcs = ["sampling_utils.py"],
+    type_checking = True,
     deps = ["@pypi//numpy"],
 )
 
@@ -81,6 +85,7 @@ py_test(
 py_library(
     name = "training_loop",
     srcs = ["training_loop.py"],
+    type_checking = True,
     deps = [
         "//tensorflow_federated/python/common_libs:structure",
         "//tensorflow_federated/python/core/templates:iterative_process",

@@ -1,4 +1,5 @@
 load("@rules_python//python:defs.bzl", "py_library", "py_test")
+load("//third_party/bazel_rules/rules_python/python:py_library.bzl", "py_library")
 
 package(
     default_applicable_licenses = ["//:package_license"],
@@ -18,6 +19,7 @@ licenses(["notice"])
 py_library(
     name = "baselines",
     srcs = ["__init__.py"],
+    type_checking = True,
     visibility = ["//tensorflow_federated/python/simulation:__pkg__"],
     deps = [
         ":baseline_task",
@@ -34,6 +36,7 @@ py_library(
 py_library(
     name = "baseline_task",
     srcs = ["baseline_task.py"],
+    type_checking = True,
     deps = [
         ":task_data",
         "//tensorflow_federated/python/learning/models:functional",
@@ -57,12 +60,14 @@ py_test(
 py_library(
     name = "client_spec",
     srcs = ["client_spec.py"],
+    type_checking = True,
     deps = ["@pypi//attrs"],
 )
 
 py_library(
     name = "keras_metrics",
     srcs = ["keras_metrics.py"],
+    type_checking = True,
     deps = [
         "@pypi//keras",
         "@pypi//tensorflow",
@@ -82,6 +87,7 @@ py_test(
 py_library(
     name = "task_data",
     srcs = ["task_data.py"],
+    type_checking = True,
     deps = [
         "//tensorflow_federated/python/simulation/datasets:client_data",
         "@federated_language//federated_language",

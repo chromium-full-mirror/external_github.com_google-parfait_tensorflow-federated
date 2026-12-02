@@ -1,5 +1,6 @@
 load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
 load("@rules_python//python:defs.bzl", "py_binary")
+load("//third_party/bazel_rules/rules_python/python:py_binary.bzl", "py_binary")
 
 package(
     default_applicable_licenses = ["//:package_license"],

@@ -1,4 +1,5 @@
 load("@rules_python//python:defs.bzl", "py_library", "py_test")
+load("//third_party/bazel_rules/rules_python/python:py_library.bzl", "py_library")
 
 package(
     default_applicable_licenses = ["//:package_license"],
@@ -20,6 +21,7 @@ licenses(["notice"])
 py_library(
     name = "program",
     srcs = ["__init__.py"],
+    type_checking = True,
     visibility = ["//tensorflow_federated:__pkg__"],
     deps = [
         ":client_id_data_source",
@@ -33,6 +35,7 @@ py_library(
 py_library(
     name = "client_id_data_source",
     srcs = ["client_id_data_source.py"],
+    type_checking = True,
     deps = [
         ":serialization_utils",
         "@federated_language//federated_language",
@@ -54,6 +57,7 @@ py_test(
 py_library(
     name = "dataset_data_source",
     srcs = ["dataset_data_source.py"],
+    type_checking = True,
     deps = [
         ":serialization_utils",
         "//tensorflow_federated/python/core/environments/tensorflow_frontend:tensorflow_types",
@@ -77,6 +81,7 @@ py_test(
 py_library(
     name = "file_program_state_manager",
     srcs = ["file_program_state_manager.py"],
+    type_checking = True,
     deps = [
         ":file_utils",
         ":structure_utils",
@@ -103,6 +108,7 @@ py_test(
 py_library(
     name = "file_release_manager",
     srcs = ["file_release_manager.py"],
+    type_checking = True,
     deps = [
         ":file_utils",
         ":structure_utils",
@@ -131,6 +137,7 @@ py_test(
 py_library(
     name = "file_utils",
     srcs = ["file_utils.py"],
+    type_checking = True,
     deps = [
         ":structure_utils",
         "@pypi//tensorflow",
@@ -151,6 +158,7 @@ py_test(
 py_library(
     name = "program_test_utils",
     srcs = ["program_test_utils.py"],
+    type_checking = True,
     deps = [
         "//tensorflow_federated/python/common_libs:py_typecheck",
         "@federated_language//federated_language",
@@ -164,6 +172,7 @@ py_library(
 py_library(
     name = "serialization_utils",
     srcs = ["serialization_utils.py"],
+    type_checking = True,
     deps = [
         ":structure_utils",
         "@federated_language//federated_language",
@@ -188,6 +197,7 @@ py_test(
 py_library(
     name = "structure_utils",
     srcs = ["structure_utils.py"],
+    type_checking = True,
     deps = [
         "//tensorflow_federated/python/common_libs:py_typecheck",
         "@pypi//attrs",
@@ -210,6 +220,7 @@ py_test(
 py_library(
     name = "tensorboard_release_manager",
     srcs = ["tensorboard_release_manager.py"],
+    type_checking = True,
     deps = [
         ":structure_utils",
         "@federated_language//federated_language",

@@ -1,4 +1,5 @@
 load("@rules_python//python:defs.bzl", "py_library", "py_test")
+load("//third_party/bazel_rules/rules_python/python:py_library.bzl", "py_library")
 
 package(
     default_applicable_licenses = ["//:package_license"],
@@ -18,6 +19,7 @@ licenses(["notice"])
 py_library(
     name = "landmark",
     srcs = ["__init__.py"],
+    type_checking = True,
     visibility = ["//tensorflow_federated/python/simulation/baselines:__pkg__"],
     deps = [
         ":landmark_tasks",
@@ -27,6 +29,7 @@ py_library(
 py_library(
     name = "landmark_tasks",
     srcs = ["landmark_tasks.py"],
+    type_checking = True,
     deps = [
         ":landmark_preprocessing",
         "//tensorflow_federated/python/learning/models:functional",
@@ -57,6 +60,7 @@ py_test(
 py_library(
     name = "landmark_preprocessing",
     srcs = ["landmark_preprocessing.py"],
+    type_checking = True,
     deps = [
         "//tensorflow_federated/python/simulation/baselines:client_spec",
         "@pypi//tensorflow",

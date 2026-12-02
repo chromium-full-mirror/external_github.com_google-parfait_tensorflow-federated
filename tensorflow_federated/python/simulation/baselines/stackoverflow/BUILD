@@ -1,4 +1,5 @@
 load("@rules_python//python:defs.bzl", "py_library", "py_test")
+load("//third_party/bazel_rules/rules_python/python:py_library.bzl", "py_library")
 
 package(
     default_applicable_licenses = ["//:package_license"],
@@ -18,6 +19,7 @@ licenses(["notice"])
 py_library(
     name = "stackoverflow",
     srcs = ["__init__.py"],
+    type_checking = True,
     visibility = ["//tensorflow_federated/python/simulation/baselines:__pkg__"],
     deps = [
         ":constants",
@@ -29,11 +31,13 @@ py_library(
 py_library(
     name = "constants",
     srcs = ["constants.py"],
+    type_checking = True,
 )
 
 py_library(
     name = "tag_prediction_preprocessing",
     srcs = ["tag_prediction_preprocessing.py"],
+    type_checking = True,
     deps = [
         ":constants",
         "//tensorflow_federated/python/simulation/baselines:client_spec",
@@ -57,6 +61,7 @@ py_test(
 py_library(
     name = "tag_prediction_tasks",
     srcs = ["tag_prediction_tasks.py"],
+    type_checking = True,
     deps = [
         ":constants",
         ":tag_prediction_preprocessing",
@@ -86,6 +91,7 @@ py_test(
 py_library(
     name = "word_prediction_models",
     srcs = ["word_prediction_models.py"],
+    type_checking = True,
     deps = ["@pypi//keras"],
 )
 
@@ -103,6 +109,7 @@ py_test(
 py_library(
     name = "word_prediction_preprocessing",
     srcs = ["word_prediction_preprocessing.py"],
+    type_checking = True,
     deps = [
         ":constants",
         "//tensorflow_federated/python/simulation/baselines:client_spec",
@@ -126,6 +133,7 @@ py_test(
 py_library(
     name = "word_prediction_tasks",
     srcs = ["word_prediction_tasks.py"],
+    type_checking = True,
     deps = [
         ":constants",
         ":word_prediction_models",

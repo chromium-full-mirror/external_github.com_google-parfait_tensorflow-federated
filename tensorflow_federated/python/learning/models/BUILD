@@ -1,4 +1,5 @@
 load("@rules_python//python:defs.bzl", "py_library", "py_test")
+load("//third_party/bazel_rules/rules_python/python:py_library.bzl", "py_library")
 
 package(
     default_applicable_licenses = ["//:package_license"],
@@ -22,6 +23,7 @@ licenses(["notice"])
 py_library(
     name = "model_weights",
     srcs = ["model_weights.py"],
+    type_checking = True,
     deps = [
         ":functional",
         ":variable",
@@ -38,6 +40,7 @@ py_library(
 py_library(
     name = "models",
     srcs = ["__init__.py"],
+    type_checking = True,
     visibility = ["//tensorflow_federated/python/learning:__pkg__"],
     deps = [
         ":functional",
@@ -51,6 +54,7 @@ py_library(
 py_library(
     name = "functional",
     srcs = ["functional.py"],
+    type_checking = True,
     deps = [
         ":variable",
         "//tensorflow_federated/python/common_libs:py_typecheck",
@@ -87,6 +91,7 @@ py_test(
 py_library(
     name = "keras_utils",
     srcs = ["keras_utils.py"],
+    type_checking = True,
     deps = [
         ":variable",
         "//tensorflow_federated/python/common_libs:py_typecheck",
@@ -127,6 +132,7 @@ py_test(
 py_library(
     name = "model_examples",
     srcs = ["model_examples.py"],
+    type_checking = True,
     deps = [
         ":variable",
         "@pypi//keras",
@@ -150,6 +156,7 @@ py_test(
 py_library(
     name = "serialization",
     srcs = ["serialization.py"],
+    type_checking = True,
     deps = [
         ":functional",
         ":variable",
@@ -204,6 +211,7 @@ py_test(
 py_library(
     name = "test_models",
     srcs = ["test_models.py"],
+    type_checking = True,
     deps = [
         ":functional",
         ":variable",
@@ -216,6 +224,7 @@ py_library(
 py_library(
     name = "variable",
     srcs = ["variable.py"],
+    type_checking = True,
     deps = [
         "//tensorflow_federated/python/learning/metrics:types",
         "@pypi//tensorflow",

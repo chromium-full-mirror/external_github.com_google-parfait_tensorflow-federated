@@ -1,4 +1,5 @@
 load("@rules_python//python:defs.bzl", "py_library", "py_test")
+load("//third_party/bazel_rules/rules_python/python:py_library.bzl", "py_library")
 
 package(
     default_applicable_licenses = ["//:package_license"],
@@ -20,6 +21,7 @@ licenses(["notice"])
 py_library(
     name = "adafactor",
     srcs = ["adafactor.py"],
+    type_checking = True,
     deps = [
         ":optimizer",
         "//tensorflow_federated/python/common_libs:structure",
@@ -42,6 +44,7 @@ py_test(
 py_library(
     name = "adagrad",
     srcs = ["adagrad.py"],
+    type_checking = True,
     deps = [
         ":nest_utils",
         ":optimizer",
@@ -65,6 +68,7 @@ py_test(
 py_library(
     name = "adam",
     srcs = ["adam.py"],
+    type_checking = True,
     deps = [
         ":nest_utils",
         ":optimizer",
@@ -88,6 +92,7 @@ py_test(
 py_library(
     name = "optimizers",
     srcs = ["__init__.py"],
+    type_checking = True,
     visibility = ["//tensorflow_federated/python/learning:__pkg__"],
     deps = [
         ":adafactor",
@@ -105,6 +110,7 @@ py_library(
 py_library(
     name = "keras_optimizer",
     srcs = ["keras_optimizer.py"],
+    type_checking = True,
     deps = [
         ":optimizer",
         "@pypi//tensorflow",
@@ -149,6 +155,7 @@ py_test(
 py_library(
     name = "optimizer",
     srcs = ["optimizer.py"],
+    type_checking = True,
     deps = [
         "@pypi//numpy",
         "@pypi//tensorflow",
@@ -168,6 +175,7 @@ py_test(
 py_library(
     name = "optimizer_test_utils",
     srcs = ["optimizer_test_utils.py"],
+    type_checking = True,
     deps = [
         ":optimizer",
         "@pypi//tensorflow",
@@ -186,6 +194,7 @@ py_test(
 py_library(
     name = "rmsprop",
     srcs = ["rmsprop.py"],
+    type_checking = True,
     deps = [
         ":nest_utils",
         ":optimizer",
@@ -209,6 +218,7 @@ py_test(
 py_library(
     name = "scheduling",
     srcs = ["scheduling.py"],
+    type_checking = True,
     deps = [
         ":optimizer",
         "@pypi//tensorflow",
@@ -234,6 +244,7 @@ py_test(
 py_library(
     name = "sgdm",
     srcs = ["sgdm.py"],
+    type_checking = True,
     deps = [
         ":nest_utils",
         ":optimizer",
@@ -257,6 +268,7 @@ py_test(
 py_library(
     name = "yogi",
     srcs = ["yogi.py"],
+    type_checking = True,
     deps = [
         ":nest_utils",
         ":optimizer",
@@ -268,6 +280,7 @@ py_library(
 py_library(
     name = "adamw",
     srcs = ["adamw.py"],
+    type_checking = True,
     deps = [
         ":nest_utils",
         ":optimizer",
@@ -279,6 +292,7 @@ py_library(
 py_library(
     name = "nest_utils",
     srcs = ["nest_utils.py"],
+    type_checking = True,
     deps = ["@pypi//tensorflow"],
 )
 

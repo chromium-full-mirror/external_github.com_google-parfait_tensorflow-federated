@@ -1,4 +1,5 @@
 load("@rules_python//python:defs.bzl", "py_library", "py_test")
+load("//third_party/bazel_rules/rules_python/python:py_library.bzl", "py_library")
 
 package(
     default_applicable_licenses = ["//:package_license"],
@@ -18,6 +19,7 @@ licenses(["notice"])
 py_library(
     name = "emnist",
     srcs = ["__init__.py"],
+    type_checking = True,
     visibility = ["//tensorflow_federated/python/simulation/baselines:__pkg__"],
     deps = [
         ":autoencoder_tasks",
@@ -28,6 +30,7 @@ py_library(
 py_library(
     name = "autoencoder_tasks",
     srcs = ["autoencoder_tasks.py"],
+    type_checking = True,
     deps = [
         ":emnist_models",
         ":emnist_preprocessing",
@@ -57,6 +60,7 @@ py_test(
 py_library(
     name = "char_recognition_tasks",
     srcs = ["char_recognition_tasks.py"],
+    type_checking = True,
     deps = [
         ":emnist_models",
         ":emnist_preprocessing",
@@ -87,6 +91,7 @@ py_test(
 py_library(
     name = "emnist_models",
     srcs = ["emnist_models.py"],
+    type_checking = True,
     deps = ["@pypi//keras"],
 )
 
@@ -102,6 +107,7 @@ py_test(
 py_library(
     name = "emnist_preprocessing",
     srcs = ["emnist_preprocessing.py"],
+    type_checking = True,
     deps = [
         "//tensorflow_federated/python/simulation/baselines:client_spec",
         "@pypi//tensorflow",

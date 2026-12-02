@@ -1,4 +1,5 @@
 load("@rules_python//python:defs.bzl", "py_library", "py_test")
+load("//third_party/bazel_rules/rules_python/python:py_library.bzl", "py_library")
 
 package(
     default_applicable_licenses = ["//:package_license"],
@@ -20,6 +21,7 @@ licenses(["notice"])
 py_library(
     name = "templates",
     srcs = ["__init__.py"],
+    type_checking = True,
     visibility = ["//tensorflow_federated/python/learning:__pkg__"],
     deps = [
         ":apply_optimizer_finalizer",
@@ -35,6 +37,7 @@ py_library(
 py_library(
     name = "apply_optimizer_finalizer",
     srcs = ["apply_optimizer_finalizer.py"],
+    type_checking = True,
     deps = [
         ":finalizers",
         "//tensorflow_federated/python/core/environments/tensorflow_backend:type_conversions",
@@ -69,6 +72,7 @@ py_test(
 py_library(
     name = "client_works",
     srcs = ["client_works.py"],
+    type_checking = True,
     deps = [
         ":hparams_base",
         "//tensorflow_federated/python/common_libs:structure",
@@ -99,6 +103,7 @@ py_test(
 py_library(
     name = "composers",
     srcs = ["composers.py"],
+    type_checking = True,
     deps = [
         ":apply_optimizer_finalizer",
         ":client_works",
@@ -156,6 +161,7 @@ py_test(
 py_library(
     name = "distributors",
     srcs = ["distributors.py"],
+    type_checking = True,
     deps = [
         "//tensorflow_federated/python/common_libs:py_typecheck",
         "//tensorflow_federated/python/common_libs:structure",
@@ -185,6 +191,7 @@ py_test(
 py_library(
     name = "finalizers",
     srcs = ["finalizers.py"],
+    type_checking = True,
     deps = [
         ":hparams_base",
         "//tensorflow_federated/python/common_libs:structure",
@@ -214,6 +221,7 @@ py_test(
 py_library(
     name = "hparams_base",
     srcs = ["hparams_base.py"],
+    type_checking = True,
     deps = [
         "//tensorflow_federated/python/common_libs:py_typecheck",
         "//tensorflow_federated/python/core/environments/tensorflow_frontend:tensorflow_computation",
@@ -236,6 +244,7 @@ py_test(
 py_library(
     name = "learning_process",
     srcs = ["learning_process.py"],
+    type_checking = True,
     deps = [
         ":hparams_base",
         "//tensorflow_federated/python/common_libs:py_typecheck",
@@ -263,6 +272,7 @@ py_test(
 py_library(
     name = "model_delta_client_work",
     srcs = ["model_delta_client_work.py"],
+    type_checking = True,
     deps = [
         ":client_works",
         "//tensorflow_federated/python/common_libs:py_typecheck",
@@ -314,6 +324,7 @@ py_test(
 py_library(
     name = "proximal_client_work",
     srcs = ["proximal_client_work.py"],
+    type_checking = True,
     deps = [
         ":client_works",
         ":model_delta_client_work",
@@ -365,6 +376,7 @@ py_test(
 py_library(
     name = "type_checks",
     srcs = ["type_checks.py"],
+    type_checking = True,
     deps = [
         "//tensorflow_federated/python/core/environments/tensorflow_frontend:tensorflow_types",
         "//tensorflow_federated/python/learning:loop_builder",

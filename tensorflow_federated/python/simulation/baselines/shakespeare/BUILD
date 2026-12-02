@@ -1,4 +1,5 @@
 load("@rules_python//python:defs.bzl", "py_library", "py_test")
+load("//third_party/bazel_rules/rules_python/python:py_library.bzl", "py_library")
 
 package(
     default_applicable_licenses = ["//:package_license"],
@@ -18,6 +19,7 @@ licenses(["notice"])
 py_library(
     name = "shakespeare",
     srcs = ["__init__.py"],
+    type_checking = True,
     visibility = ["//tensorflow_federated/python/simulation/baselines:__pkg__"],
     deps = [":char_prediction_tasks"],
 )
@@ -25,6 +27,7 @@ py_library(
 py_library(
     name = "char_prediction_models",
     srcs = ["char_prediction_models.py"],
+    type_checking = True,
     deps = ["@pypi//keras"],
 )
 
@@ -40,6 +43,7 @@ py_test(
 py_library(
     name = "char_prediction_preprocessing",
     srcs = ["char_prediction_preprocessing.py"],
+    type_checking = True,
     deps = [
         "//tensorflow_federated/python/simulation/baselines:client_spec",
         "@pypi//tensorflow",
@@ -62,6 +66,7 @@ py_test(
 py_library(
     name = "char_prediction_tasks",
     srcs = ["char_prediction_tasks.py"],
+    type_checking = True,
     deps = [
         ":char_prediction_models",
         ":char_prediction_preprocessing",

@@ -1,4 +1,5 @@
 load("@rules_python//python:defs.bzl", "py_library", "py_test")
+load("//third_party/bazel_rules/rules_python/python:py_library.bzl", "py_library")
 
 package(
     default_applicable_licenses = ["//:package_license"],
@@ -19,6 +20,7 @@ licenses(["notice"])
 py_library(
     name = "datasets",
     srcs = ["__init__.py"],
+    type_checking = True,
     visibility = ["//tensorflow_federated/python/simulation:__pkg__"],
     deps = [
         "inaturalist",
@@ -42,6 +44,7 @@ py_library(
 py_library(
     name = "celeba",
     srcs = ["celeba.py"],
+    type_checking = True,
     deps = [
         ":download",
         ":sql_client_data",
@@ -63,6 +66,7 @@ py_test(
 py_library(
     name = "cifar100",
     srcs = ["cifar100.py"],
+    type_checking = True,
     deps = [
         ":download",
         ":from_tensor_slices_client_data",
@@ -85,6 +89,7 @@ py_test(
 py_library(
     name = "dataset_utils",
     srcs = ["dataset_utils.py"],
+    type_checking = True,
     deps = ["@pypi//tensorflow"],
 )
 
@@ -102,6 +107,7 @@ py_test(
 py_library(
     name = "download",
     srcs = ["download.py"],
+    type_checking = True,
     deps = [
         "@pypi//tensorflow",
         "@pypi//tqdm",
@@ -122,6 +128,7 @@ py_test(
 py_library(
     name = "emnist",
     srcs = ["emnist.py"],
+    type_checking = True,
     deps = [
         ":download",
         ":from_tensor_slices_client_data",
@@ -145,6 +152,7 @@ py_test(
 py_library(
     name = "flair",
     srcs = ["flair.py"],
+    type_checking = True,
     deps = [
         ":client_data",
         ":file_per_user_client_data",
@@ -165,6 +173,7 @@ py_test(
 py_library(
     name = "shakespeare",
     srcs = ["shakespeare.py"],
+    type_checking = True,
     deps = [
         ":client_data",
         ":download",
@@ -188,6 +197,7 @@ py_test(
 py_library(
     name = "stackoverflow",
     srcs = ["stackoverflow.py"],
+    type_checking = True,
     deps = [
         ":download",
         ":from_tensor_slices_client_data",
@@ -210,6 +220,7 @@ py_test(
 py_library(
     name = "gldv2",
     srcs = ["gldv2.py"],
+    type_checking = True,
     deps = [
         ":client_data",
         ":from_tensor_slices_client_data",
@@ -232,6 +243,7 @@ py_test(
 py_library(
     name = "inaturalist",
     srcs = ["inaturalist.py"],
+    type_checking = True,
     deps = [
         ":client_data",
         ":from_tensor_slices_client_data",
@@ -255,6 +267,7 @@ py_test(
 py_library(
     name = "vision_datasets_utils",
     srcs = ["vision_datasets_utils.py"],
+    type_checking = True,
     deps = [
         ":client_data",
         ":file_per_user_client_data",
@@ -274,6 +287,7 @@ py_test(
 py_library(
     name = "client_data",
     srcs = ["client_data.py"],
+    type_checking = True,
     deps = [
         "//tensorflow_federated/python/common_libs:py_typecheck",
         "//tensorflow_federated/python/core/environments/tensorflow_frontend:tensorflow_computation",
@@ -300,6 +314,7 @@ py_test(
 py_library(
     name = "file_per_user_client_data",
     srcs = ["file_per_user_client_data.py"],
+    type_checking = True,
     deps = [
         ":client_data",
         "//tensorflow_federated/python/common_libs:py_typecheck",
@@ -323,6 +338,7 @@ py_test(
 py_library(
     name = "from_tensor_slices_client_data",
     srcs = ["from_tensor_slices_client_data.py"],
+    type_checking = True,
     deps = [
         ":client_data",
         "//tensorflow_federated/python/common_libs:py_typecheck",
@@ -348,6 +364,7 @@ py_test(
 py_library(
     name = "sql_client_data",
     srcs = ["sql_client_data.py"],
+    type_checking = True,
     deps = [
         ":client_data",
         "//tensorflow_federated/python/common_libs:py_typecheck",
@@ -371,6 +388,7 @@ py_test(
 py_library(
     name = "transforming_client_data",
     srcs = ["transforming_client_data.py"],
+    type_checking = True,
     deps = [
         ":client_data",
         "//tensorflow_federated/python/common_libs:py_typecheck",
@@ -392,6 +410,7 @@ py_test(
 py_library(
     name = "sql_client_data_utils",
     srcs = ["sql_client_data_utils.py"],
+    type_checking = True,
     deps = [
         ":client_data",
         ":sql_client_data",

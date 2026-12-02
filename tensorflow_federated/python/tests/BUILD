@@ -1,4 +1,5 @@
 load("@rules_python//python:defs.bzl", "py_library", "py_test")
+load("//third_party/bazel_rules/rules_python/python:py_library.bzl", "py_library")
 load("//tools:build_defs.bzl", "py_cpu_gpu_test")
 
 package(
@@ -138,6 +139,7 @@ py_test(
 py_library(
     name = "temperature_sensor_example",
     srcs = ["temperature_sensor_example.py"],
+    type_checking = True,
     deps = [
         "//tensorflow_federated",
         "@federated_language//federated_language",
@@ -149,6 +151,7 @@ py_library(
 py_library(
     name = "test_contexts",
     srcs = ["test_contexts.py"],
+    type_checking = True,
     deps = [
         "//tensorflow_federated",
         "@federated_language//federated_language",

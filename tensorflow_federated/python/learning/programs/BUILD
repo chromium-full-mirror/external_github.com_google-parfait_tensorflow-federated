@@ -1,4 +1,5 @@
 load("@rules_python//python:defs.bzl", "py_library", "py_test")
+load("//third_party/bazel_rules/rules_python/python:py_library.bzl", "py_library")
 
 package(
     default_applicable_licenses = ["//:package_license"],
@@ -15,6 +16,7 @@ licenses(["notice"])
 py_library(
     name = "programs",
     srcs = ["__init__.py"],
+    type_checking = True,
     visibility = ["//tensorflow_federated/python/learning:__pkg__"],
     deps = [
         ":evaluation_program_logic",
@@ -25,6 +27,7 @@ py_library(
 py_library(
     name = "evaluation_program_logic",
     srcs = ["evaluation_program_logic.py"],
+    type_checking = True,
     deps = [
         "//tensorflow_federated/python/learning/models:model_weights",
         "//tensorflow_federated/python/learning/templates:learning_process",
@@ -57,6 +60,7 @@ py_test(
 py_library(
     name = "program_logic",
     srcs = ["program_logic.py"],
+    type_checking = True,
     deps = [
         ":evaluation_program_logic",
         "//tensorflow_federated/python/learning/templates:composers",
@@ -68,6 +72,7 @@ py_library(
 py_library(
     name = "training_program_logic",
     srcs = ["training_program_logic.py"],
+    type_checking = True,
     deps = [
         ":evaluation_program_logic",
         "//tensorflow_federated/python/learning/templates:composers",
